@@ -95,6 +95,14 @@ def factor(n, mult, out):
     if s * s == n:
         factor(s, mult * 2, out)
         return
+    # Prime cubes (and other exact cubes) descend through the root
+    # too; the float estimate only nominates candidates, exactness
+    # is decided by cubing them back.
+    r = round(n ** (1 / 3))
+    for t in (r - 1, r, r + 1):
+        if t > 1 and t * t * t == n:
+            factor(t, mult * 3, out)
+            return
     if is_prime(n):
         out[n] = out.get(n, 0) + mult
         return
